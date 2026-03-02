@@ -1,0 +1,81 @@
+<br /><br />
+
+<form [formGroup]="resform" (ngSubmit)="add()">
+
+
+  <div class="input-group">
+    <div class="input-group-prepend">
+      <span class="input-group-text">Name</span>
+    </div>
+    <input type="text" formControlName="name" class="form-control" />
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('name')?.touched && resform.get('name')?.errors?.['required']">
+    Name is required
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('name')?.touched && resform.get('name')?.errors?.['maxlength']">
+    Name max length 10
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('name')?.touched && resform.get('name')?.errors?.['pattern']">
+    Name must start with a capital letter
+  </div>
+
+  <br />
+
+  <div class="input-group">
+    <div class="input-group-prepend">
+      <span class="input-group-text">Address</span>
+    </div>
+    <input type="text" formControlName="address" class="form-control" />
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('address')?.touched && resform.get('address')?.errors?.['required']">
+    Address is required
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('address')?.touched && resform.get('address')?.errors?.['minlength']">
+    Address min length 10
+  </div>
+
+  <br />
+
+
+  <div class="input-group">
+    <div class="input-group-prepend">
+      <span class="input-group-text">Image</span>
+    </div>
+    <input type="text" formControlName="image" class="form-control"  />
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('image')?.touched && resform.get('image')?.errors?.['required']">
+    Image is required
+  </div>
+
+  <br />
+
+
+  <div class="input-group">
+    <div class="input-group-prepend">
+      <span class="input-group-text">Status</span>
+    </div>
+    <input type="text" formControlName="status" class="form-control" />
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('status')?.touched && resform.get('status')?.errors?.['required']">
+    Status is required
+  </div>
+
+  <div class="alert alert-danger" *ngIf="resform.get('status')?.touched && resform.get('status')?.errors?.['pattern']">
+    Status doit etre 'en-attente'
+  </div>
+
+  <br />
+
+ 
+  <button class="btn btn-primary" type="submit" [disabled]="resform.invalid">
+    Save
+  </button>
+
+</form>

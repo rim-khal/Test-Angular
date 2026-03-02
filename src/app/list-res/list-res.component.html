@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <h2 class="mb-4">residences</h2>
+   <li class="nav-item">
+        <a class="nav-link" routerLink="/add">
+          Ajouter
+        </a>
+      </li>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let residence of residences">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{residence.name}}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{residence.address}}</h6>
+          
+
+          
+          <p class="small">
+            <i class="fas fa-calendar-alt me-1"></i> {{residence.created_at}}
+            <i class="fas fa-book ms-3 me-1"></i> {{residence.status}} pages
+          </p>
+          
+          
+          <div class="d-flex justify-content-between">
+     <button class="btn btn-info" [routerLink]="['/details', residence.id]">
+  Details
+</button>
+            <button class="btn btn-danger" (click)="deleteresidence(residence.id)">Delete</button>
+         <button class="btn btn-warning" [routerLink]="['/update',residence.id]">update</button>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+</div>

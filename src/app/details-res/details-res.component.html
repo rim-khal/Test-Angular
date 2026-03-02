@@ -1,0 +1,10 @@
+<h2>Details</h2>
+
+<div *ngIf="item; else loading">
+  <p><b>Name:</b> {{ item.name }}</p>
+  <p><b>Address:</b> {{ item.address }}</p>
+</div>
+
+<ng-template #loading>
+  <p>Loading...</p>
+</ng-template>
